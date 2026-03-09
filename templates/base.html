@@ -1,0 +1,86 @@
+{% load static %}
+
+<!doctype html>
+<html lang="ko">
+<head>
+    <!-- Required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-tofit=no">
+    <!-- Bootstrap CSS-->
+    <link rel="stylesheet" type="text/css" href="{% static 'bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- pybo CSS-->
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+    <title>Hello, pybo!</title>
+</head>
+<body>
+    <!-- 네비게이션바 -->
+    {% include "navbar.html" %}
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <!-- 좌측 카테고리 -->
+            <div class="col-2 border-end">
+                {% if category_list %}
+                    <h6 class="badge rounded-pill bg-light text-dark fs-5 px-3 py-2">🌟카테고리</h6>
+                    <ul class="list-group list-group-flush">
+                        {% for category_item in category_list %}
+                            <li class="list-group-item">
+                                <a href="javascript:void(0)" class="category" id="{{ category_item.id }}">{{ category_item.name }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                    <h6 class="badge rounded-pill bg-light text-dark fs-5 px-3 py-2">🚀Link</h6>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="bi bi-google"></i>&nbsp;<a href="https://www.google.com">GOOGLE</a>
+                        </li>
+                        <li class="list-group-item">
+                            🅽&nbsp;<a href="https://www.naver.com">NAVER</a>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-youtube"></i>&nbsp;<a href="https://www.youtube.com/">YOUTUBE</a>
+                        </li>
+                    </ul>
+                {% endif %}
+            </div>
+            <div class="col-8">
+                <!-- 기본 템플릿 안에 삽입될 내용 Start -->
+                {% block content %}
+                {% endblock %}
+                <!-- 기본 템플릿 안에 삽입될 내용 End -->
+            </div>
+            <!-- 우측 사이드 -->
+            <div class="col-2 border-start">
+                {% if popular_list %}
+                    <h6 class="fw-bold">🔥 인기글 TOP5 🔥</h6>
+                    <ul class="list-unstyled">
+                        {% for popular in popular_list %}
+                            <li class="text-truncate list-group-item py-1" style="width: 200px;">
+                                ⭐<a href="{% url 'pybo:detail' popular.id %}">{{ popular.subject }}</a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <form id="base_searchForm" method="get" action="{% url 'pybo:index' %}">
+        <input type="hidden" id="category"  name="category" value="{{ category.id|default_if_none:1 }}">
+    </form>
+    <script src="{% static 'bootstrap.min.js' %}"></script>
+    <script type="text/javascript">
+        // 좌측 카테고리 목록
+        const category_elements = document.getElementsByClassName('category');
+        Array.from(category_elements).forEach(function(element) {
+            element.addEventListener('click', function() {
+               document.getElementById('category').value = this.id;
+               document.getElementById('base_searchForm').submit();
+            });
+        });
+    </script>
+    <!-- 자바스크립트 Start -->
+    {% block script %}
+    {% endblock %}
+    <!-- 자바스크립트 End -->
+</body>
+</html>

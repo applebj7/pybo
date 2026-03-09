@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div>
+        <h5 class="badge rounded-pill bg-light text-dark fs-5 px-3 py-2">{{ user.username }} 님</h5>
+        <div class="nav nav-tabs">
+          <button class="nav-link active" onclick="openTab(event, 'tab1')">내 정보</button>
+          <button class="nav-link" onclick="openTab(event, 'tab2')">내 정보 변경</button>
+        </div>
+
+        <div id="tab1" class="tab-content-area" style="display:block;">
+            <div>
+                <span>ID : </span><span>{{ user.username }}</span>
+            </div>
+            <div>
+                <span>EMAIL : </span><span>{{ user.email }}</span>
+            </div>
+        </div>
+        <div id="tab2" class="tab-content-area" style="display:none;">
+            <div>
+                <span>ID : </span><input disabled value="{{ user.username }}">
+            </div>
+            <div>
+                <span>EMAIL : </span><input value="{{ user.email }}">
+            </div>
+            <div class="col-4 text-end">
+                <a href="#" class="btn btn-primary btn-sm">저장</a>
+            </div>
+        </div>
+    </div>
+{% endblock content %}
+{% block script %}
+<script type="text/javascript">
+    function openTab(evt, tabName) {
+      const contents = document.getElementsByClassName("tab-content-area");
+      for (let i = 0; i < contents.length; i++) {
+        contents[i].style.display = "none";
+      }
+      const buttons = document.getElementsByClassName("nav-link");
+      for (let i = 0; i < buttons.length; i++) {
+        buttons[i].className = buttons[i].className.replace(" active", "");
+      }
+      document.getElementById(tabName).style.display = "block";
+      evt.currentTarget.className += " active";
+    }
+
+</script>
+{% endblock %}
